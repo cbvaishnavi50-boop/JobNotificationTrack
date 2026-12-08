@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Applications | Jobify</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            margin: 0;
+            padding: 32px 18px;
+            background-color: #f2f5f1;
+            background-image:
+                linear-gradient(rgba(63, 91, 73, .035) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(63, 91, 73, .035) 1px, transparent 1px);
+            background-size: 24px 24px;
+            color: #263a30;
+            font-family: Arial, sans-serif;
+        }
+
+        main {
+            width: min(100%, 680px);
+            margin: 14px auto;
+        }
+
+        header,
+        .application {
+            background: #fff;
+            border: 1px solid #e7ece8;
+            border-radius: 9px;
+            box-shadow: 0 4px 14px rgba(37, 57, 44, .08);
+        }
+
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 14px;
+            padding: 12px 18px;
+        }
+
+        h1 {
+            margin: 0;
+            color: #263a30;
+            font-size: 17px;
+        }
+
+        header a,
+        .job-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 32px;
+            padding: 8px 11px;
+            border-radius: 5px;
+            background: #28764b;
+            color: #fff;
+            font-size: 11px;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .application {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 10px;
+            padding: 15px;
+        }
+
+        .company-logo,
+        .company-logo-fallback {
+            width: 52px;
+            height: 52px;
+            flex: 0 0 52px;
+            border: 1px solid #e5e9e5;
+            border-radius: 7px;
+        }
+
+        .company-logo {
+            padding: 4px;
+            background: #fff;
+            object-fit: contain;
+        }
+
+        .company-logo-fallback {
+            display: grid;
+            place-items: center;
+            background: #e7f4e9;
+            color: #287345;
+            font-size: 22px;
+            font-weight: 700;
+        }
+
+        .job-copy {
+            min-width: 0;
+            flex: 1;
+        }
+
+        h2 {
+            margin: 0 0 4px;
+            color: #263a30;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 18px;
+        }
+
+        .company-name,
+        .application-date {
+            margin: 0;
+            color: #667269;
+            font-size: 12px;
+        }
+
+        .application-date {
+            margin-top: 5px;
+            font-size: 11px;
+        }
+
+        .status {
+            display: inline-block;
+            margin-top: 6px;
+            padding: 3px 8px;
+            border-radius: 4px;
+            background: #e7f4e9;
+            color: #287345;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .empty-state {
+            padding: 24px;
+            background: #fff;
+            border: 1px solid #e7ece8;
+            border-radius: 9px;
+            color: #667269;
+            text-align: center;
+        }
+
+        @media (max-width: 520px) {
+            body {
+                padding: 18px 12px;
+            }
+
+            header {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <header>
+            <h1>My Applications</h1>
+            <a href="{% url 'jobseeker_home' %}">Back to Jobs</a>
+        </header>
+
+        {% for application in applications %}
+            <article class="application">
+                {% if application.job.display_logo %}
+                    <img class="company-logo"
+                         src="{{ application.job.display_logo }}"
+                         alt="{{ application.job.company_name }} logo">
+                {% else %}
+                    <div class="company-logo-fallback" role="img"
+                         aria-label="{{ application.job.company_name }} logo">
+                        {{ application.job.company_name|slice:":1"|upper }}
+                    </div>
+                {% endif %}
+                <div class="job-copy">
+                    <h2>{{ application.job.job_title }}</h2>
+                    <p class="company-name">{{ application.job.company_name }} | {{ application.job.job_location }}</p>
+                    <span class="status">{{ application.status }}</span>
+                    <p class="application-date">Applied {{ application.applied_at|date:"M j, Y" }}</p>
+                </div>
+                <a class="job-link" href="{% url 'view_manage_job' application.job.id %}">View Details</a>
+            </article>
+        {% empty %}
+            <div class="empty-state">
+                You haven't applied to any jobs yet.
+                <p><a href="{% url 'jobseeker_home' %}">Browse jobs</a></p>
+            </div>
+        {% endfor %}
+    </main>
+</body>
+</html>

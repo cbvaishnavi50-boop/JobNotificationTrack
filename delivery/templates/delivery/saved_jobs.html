@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Saved Jobs | Jobify</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            margin: 0;
+            padding: 28px 20px;
+            background: #f8f1df;
+            color: #263a30;
+            font-family: Arial, sans-serif;
+        }
+
+        .page-shell {
+            width: min(100%, 1120px);
+            margin: 14px auto;
+        }
+
+        .page-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            margin-bottom: 20px;
+            padding: 12px 18px;
+            background: #fff;
+            border: 1px solid #e7ece8;
+            border-radius: 8px;
+            box-shadow: 0 3px 12px rgba(37, 57, 44, .06);
+        }
+
+        .page-heading strong {
+            color: #263a30;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 15px;
+        }
+
+        .page-heading span {
+            display: block;
+            margin-top: 3px;
+            color: #768178;
+            font-size: 11px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 7px;
+            flex-wrap: wrap;
+        }
+
+        .header-link,
+        .action-btn,
+        .review-action {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 30px;
+            padding: 7px 10px;
+            border: 0;
+            border-radius: 4px;
+            background: #28764b;
+            color: #fff;
+            font-size: 10px;
+            font-weight: 700;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .header-link:hover,
+        .action-btn:hover,
+        .review-action:hover {
+            background: #205f3c;
+            color: #fff;
+        }
+
+        .header-link.logout,
+        .action-btn.remove {
+            background: #dc5648;
+        }
+
+        .section-title {
+            margin: 0 0 12px;
+            color: #263a30;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 18px;
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+        }
+
+        .saved-table {
+            width: 100%;
+            min-width: 820px;
+            border: 1px solid #dfe3df;
+            border-collapse: collapse;
+            table-layout: fixed;
+            background: #fff;
+        }
+
+        .saved-table th,
+        .saved-table td {
+            padding: 10px 8px;
+            border: 1px solid #e2e6e2;
+            color: #4d5b54;
+            font-size: 10px;
+            text-align: left;
+            vertical-align: middle;
+            overflow-wrap: anywhere;
+        }
+
+        .saved-table th {
+            background: #eff1ef;
+            color: #4d5b54;
+            font-size: 9px;
+            text-transform: uppercase;
+        }
+
+        .saved-table td strong {
+            color: #263a30;
+            font-size: 10px;
+        }
+
+        .company-name {
+            display: inline-block;
+            margin-top: 4px;
+        }
+
+        .company-logo,
+        .logo-fallback {
+            display: block;
+            width: 42px;
+            height: 42px;
+            border: 1px solid #e5e9e5;
+            border-radius: 4px;
+            object-fit: contain;
+            background: #fff;
+        }
+
+        .logo-fallback {
+            display: grid;
+            place-items: center;
+            background: #e7f4e9;
+            color: #287345;
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+        .employment-type {
+            display: inline-block;
+            padding: 4px 6px;
+            border-radius: 4px;
+            background: #f2eafb;
+            color: #7943a0;
+            font-size: 9px;
+            font-weight: 700;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 4px 6px;
+            border-radius: 4px;
+            background: #d8efdf;
+            color: #24735d;
+            font-size: 9px;
+            font-weight: 700;
+        }
+
+        .status.closed {
+            background: #fde3e3;
+            color: #b83b3b;
+        }
+
+        .job-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .job-actions form {
+            margin: 0;
+        }
+
+        .job-actions .action-btn {
+            width: 100%;
+            min-height: 25px;
+            padding: 5px 4px;
+            font-size: 9px;
+            white-space: nowrap;
+        }
+
+        .already-applied {
+            display: block;
+            text-align: center;
+        }
+
+        .empty-state {
+            padding: 26px 18px;
+            border: 1px solid #e7ece8;
+            border-radius: 8px;
+            background: #fff;
+            color: #667269;
+            text-align: center;
+        }
+
+        .empty-state a {
+            color: #28764b;
+            font-weight: 700;
+        }
+
+        .review-wrap {
+            margin-top: 18px;
+        }
+
+        .review-action {
+            min-height: 36px;
+            padding: 9px 13px;
+            font-size: 11px;
+        }
+
+        @media (max-width: 700px) {
+            body {
+                padding: 16px 10px;
+            }
+
+            .page-heading {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .nav-links {
+                justify-content: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+    <main class="page-shell">
+        <header class="page-heading">
+            <div>
+                <strong>Saved Jobs (Bookmarks)</strong>
+                <span>Candidate: {{ username }}</span>
+            </div>
+            <nav class="nav-links" aria-label="Job seeker navigation">
+                <a class="header-link" href="{% url 'jobseeker_home' %}">Back to Job Listings</a>
+                <a class="header-link" href="{% url 'my_applications' %}">My Applications</a>
+                <a class="header-link logout" href="{% url 'signout' %}">Log Out</a>
+            </nav>
+        </header>
+
+        <h1 class="section-title">Bookmarked Job Notifications ({{ saved_jobs|length }})</h1>
+        {% if saved_jobs %}
+            <div class="table-wrap">
+                <table class="saved-table">
+                    <thead>
+                        <tr>
+                            <th>Job Title &amp; Company</th>
+                            <th>Logo</th>
+                            <th>Role &amp; Location</th>
+                            <th>Employment Type</th>
+                            <th>Salary Package</th>
+                            <th>Status</th>
+                            <th>Operations</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for saved_job in saved_jobs %}
+                            <tr>
+                                <td>
+                                    <strong>{{ saved_job.job.job_title }}</strong><br>
+                                    <span class="company-name">{{ saved_job.job.company_name }}</span>
+                                </td>
+                                <td>
+                                    {% if saved_job.job.display_logo %}
+                                        <img class="company-logo" src="{{ saved_job.job.display_logo }}" alt="{{ saved_job.job.company_name }} logo">
+                                    {% else %}
+                                        <span class="logo-fallback" role="img" aria-label="{{ saved_job.job.company_name }} logo">{{ saved_job.job.company_name|slice:":1"|upper }}</span>
+                                    {% endif %}
+                                </td>
+                                <td>{{ saved_job.job.job_role }}<br>{{ saved_job.job.job_location }}</td>
+                                <td><span class="employment-type">{{ saved_job.job.employment_type }}</span></td>
+                                <td>{{ saved_job.job.salary_package }}</td>
+                                <td>
+                                    <span class="status {% if saved_job.job.job_status|lower != 'active' %}closed{% endif %}">
+                                        {{ saved_job.job.job_status }}
+                                    </span>
+                                </td>
+                                <td>
+                                    <div class="job-actions">
+                                        <a class="action-btn" href="{% url 'view_manage_job' saved_job.job.id %}">View Details</a>
+                                        {% if saved_job.job.id in applied_job_ids %}
+                                            <span class="status already-applied">Already Applied</span>
+                                        {% elif saved_job.job.job_status|lower == "active" %}
+                                            <form method="POST" action="{% url 'apply_job' saved_job.job.id %}">
+                                                {% csrf_token %}
+                                                <button type="submit" class="action-btn">Apply Now</button>
+                                            </form>
+                                        {% else %}
+                                            <span class="status closed already-applied">Applications Closed</span>
+                                        {% endif %}
+                                        <form method="POST" action="{% url 'remove_saved_job' saved_job.job.id %}">
+                                            {% csrf_token %}
+                                            <button type="submit" class="action-btn remove">Remove</button>
+                                        </form>
+                                    </div>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            <div class="review-wrap">
+                <a class="review-action" href="{% url 'review_saved_jobs' %}">
+                    Review &amp; Apply to All Saved Jobs ({{ saved_jobs|length }})
+                </a>
+            </div>
+        {% else %}
+            <section class="empty-state">
+                You haven't bookmarked any jobs yet.
+                <p><a href="{% url 'jobseeker_home' %}">Browse jobs to save</a></p>
+            </section>
+        {% endif %}
+    </main>
+</body>
+</html>

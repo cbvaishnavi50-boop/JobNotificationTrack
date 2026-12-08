@@ -1,0 +1,105 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Candidate Applications | Jobify</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f7f6;
+            padding: 30px;
+        }
+
+        h1 {
+            color: #183c35;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            margin-top: 25px;
+        }
+
+        th, td {
+            padding: 13px;
+            border: 1px solid #ddd;
+            text-align: left;
+        }
+
+        th {
+            background: #24735d;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background: #f1f6f4;
+        }
+
+        a {
+            display: inline-block;
+            margin-top: 20px;
+            color: #24735d;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>View Candidate Applications</h1>
+
+    <p>Admin panel to view all submitted job-seeker applications.</p>
+
+    <table>
+
+        <thead>
+            <tr>
+                <th>S.No</th>
+                <th>Applicant Name</th>
+                <th>Email</th>
+                <th>Mobile</th>
+                <th>Address</th>
+                <th>Applied Job</th>
+                <th>Company</th>
+                <th>Applied Date</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            {% for app in applications %}
+
+            <tr>
+                <td>{{ forloop.counter }}</td>
+                <td>{{ app.applicant.username }}</td>
+                <td>{{ app.applicant_email }}</td>
+                <td>{{ app.applicant_mobile }}</td>
+                <td>{{ app.applicant_address }}</td>
+                <td>{{ app.job.job_title }}</td>
+                <td>{{ app.job.company_name }}</td>
+                <td>{{ app.applied_at|date:"d M Y" }}</td>
+                <td>{{ app.status }}</td>
+            </tr>
+
+            {% empty %}
+
+            <tr>
+                <td colspan="9" style="text-align:center;">
+                    No candidate applications received yet.
+                </td>
+            </tr>
+
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+    <a href="{% url 'admin_home' %}">Back to Hiring Dashboard</a>
+
+</body>
+</html>

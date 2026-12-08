@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Review Saved Jobs | Jobify</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            margin: 0;
+            padding: 32px 18px;
+            background-color: #f2f5f1;
+            background-image:
+                linear-gradient(rgba(63, 91, 73, .035) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(63, 91, 73, .035) 1px, transparent 1px);
+            background-size: 24px 24px;
+            color: #263a30;
+            font-family: Arial, sans-serif;
+            line-height: 1.45;
+        }
+
+        main {
+            width: min(100%, 680px);
+            margin: 14px auto;
+        }
+
+        header,
+        .review-card,
+        .empty-state {
+            background: #fff;
+            border: 1px solid #e7ece8;
+            border-radius: 9px;
+            box-shadow: 0 4px 14px rgba(37, 57, 44, .08);
+        }
+
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 14px;
+            padding: 12px 18px;
+        }
+
+        h1 {
+            margin: 0;
+            color: #263a30;
+            font-size: 16px;
+        }
+
+        header a {
+            padding: 8px 11px;
+            border-radius: 5px;
+            background: #28764b;
+            color: #fff;
+            font-size: 11px;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .review-card {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 9px;
+            padding: 13px;
+        }
+
+        .company-logo,
+        .logo-fallback {
+            width: 48px;
+            height: 48px;
+            flex: 0 0 48px;
+            border: 1px solid #e5e9e5;
+            border-radius: 7px;
+        }
+
+        .company-logo {
+            padding: 4px;
+            background: #fff;
+            object-fit: contain;
+        }
+
+        .logo-fallback {
+            display: grid;
+            place-items: center;
+            background: #e7f4e9;
+            color: #287345;
+            font-size: 21px;
+            font-weight: 700;
+        }
+
+        .job-copy {
+            min-width: 0;
+            flex: 1;
+        }
+
+        h2 {
+            margin: 0 0 3px;
+            color: #263a30;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 17px;
+        }
+
+        p {
+            margin: 0;
+            color: #667269;
+            font-size: 12px;
+        }
+
+        .status {
+            color: #287345;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .submit {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 16px;
+        }
+
+        .submit button {
+            min-height: 38px;
+            padding: 9px 14px;
+            border: 0;
+            border-radius: 5px;
+            background: #e88a00;
+            color: #fff;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .submit button:hover {
+            background: #cd7900;
+        }
+
+        .empty-state {
+            padding: 24px;
+            color: #667269;
+            text-align: center;
+        }
+
+        @media (max-width: 520px) {
+            body {
+                padding: 18px 12px;
+            }
+
+            header {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <header>
+            <h1>Review Saved Jobs</h1>
+            <a href="{% url 'saved_jobs' %}">Back to Saved Jobs</a>
+        </header>
+
+        {% for saved_job in saved_jobs %}
+            <article class="review-card">
+                {% if saved_job.job.display_logo %}
+                    <img class="company-logo"
+                         src="{{ saved_job.job.display_logo }}"
+                         alt="{{ saved_job.job.company_name }} logo">
+                {% else %}
+                    <div class="logo-fallback" role="img"
+                         aria-label="{{ saved_job.job.company_name }} logo">
+                        {{ saved_job.job.company_name|slice:":1"|upper }}
+                    </div>
+                {% endif %}
+                <div class="job-copy">
+                    <h2>{{ saved_job.job.job_title }}</h2>
+                    <p>{{ saved_job.job.company_name }} | {{ saved_job.job.job_location }}</p>
+                </div>
+                {% if saved_job.job.id in applied_job_ids %}
+                    <span class="status">Already Applied</span>
+                {% elif saved_job.job.job_status|lower == "active" %}
+                    <span class="status">Ready to Apply</span>
+                {% else %}
+                    <span class="status">Closed</span>
+                {% endif %}
+            </article>
+        {% empty %}
+            <section class="empty-state">
+                There are no saved jobs to review.
+            </section>
+        {% endfor %}
+
+        {% if saved_jobs %}
+            <form class="submit" method="POST" action="{% url 'apply_saved_jobs' %}">
+                {% csrf_token %}
+                <button type="submit">Apply to All Active Saved Jobs</button>
+            </form>
+        {% endif %}
+    </main>
+</body>
+</html>

@@ -1,0 +1,263 @@
+:root {
+    --navy: #244b38;
+    --primary: #27864a;
+    --primary-dark: #1f6b3b;
+    --text: #1f2937;
+    --muted: #6b7280;
+    --border: #e5e7eb;
+    --surface: #ffffff;
+    --background: #f8f1df;
+    --danger: #dc2626;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    min-height: 100%;
+}
+
+body {
+    min-height: 100vh;
+    margin: 0;
+    padding: 32px 20px;
+    color: var(--text);
+    background: linear-gradient(135deg, #fffaf0 0%, var(--background) 55%, #f5eedb 100%) !important;
+    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+    line-height: 1.5;
+}
+
+h1,
+h2,
+h3 {
+    color: var(--navy);
+    line-height: 1.2;
+    text-align: center;
+}
+
+h1 {
+    margin: 0 0 12px;
+    text-align: center;
+    font-size: clamp(30px, 5vw, 44px) !important;
+    letter-spacing: -0.04em;
+}
+
+h2 {
+    margin: 0 0 14px;
+    text-align: center;
+    font-size: 28px;
+}
+
+h3 {
+    margin: 0 0 10px;
+}
+
+p {
+    margin: 8px 0 16px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 16px;
+}
+
+a {
+    color: var(--primary);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+a:hover {
+    color: var(--primary-dark);
+}
+
+form {
+    width: min(760px, 92vw);
+    margin: 24px auto;
+    padding: 28px;
+    background: var(--surface);
+    border: 1px solid rgba(229, 231, 235, 0.9);
+    border-radius: 14px;
+    box-shadow: 0 12px 35px rgba(24, 59, 86, 0.10);
+}
+
+form div {
+    margin-bottom: 14px;
+}
+
+label {
+    display: block;
+    margin-bottom: 7px;
+    color: #374151;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+a {
+    color: green;
+    text-decoration: none;
+    font-weight: bold;
+    margin-right: 15px;
+}
+
+a:hover {
+    color: darkgreen;
+    text-decoration: underline;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    min-height: 46px;
+    margin: 0;
+    padding: 11px 13px;
+    color: var(--text);
+    background: #ffffff;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    font: inherit;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(39, 134, 74, 0.13);
+}
+
+button,
+.btn {
+    display: inline-block;
+    min-height: 44px;
+    margin: 6px 4px;
+    padding: 11px 18px;
+    border: 0;
+    border-radius: 8px;
+    color: #ffffff;
+    background: var(--primary);
+    box-shadow: 0 5px 12px rgba(39, 134, 74, 0.18);
+    font-size: 15px;
+    font-weight: 700;
+    text-align: center;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+button:hover,
+.btn:hover {
+    color: #ffffff;
+    background: var(--primary-dark);
+    box-shadow: 0 8px 16px rgba(39, 134, 74, 0.23);
+    transform: translateY(-1px);
+}
+
+button[type="reset"] {
+    color: #374151;
+    background: #e5e7eb;
+    box-shadow: none;
+}
+
+button[type="reset"]:hover {
+    color: #111827;
+    background: #d1d5db;
+}
+
+table {
+    width: 90%;
+    margin: 24px auto;
+    overflow: hidden;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-collapse: separate;
+    border-spacing: 0;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(24, 59, 86, 0.08);
+}
+
+th,
+td {
+    padding: 13px 14px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+}
+
+th {
+    color: #ffffff;
+    background: var(--navy);
+    font-size: 13px;
+    letter-spacing: 0.03em;
+}
+
+tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+tbody tr:nth-child(even) {
+    background: #fdfaf2;
+}
+
+tbody tr:hover {
+    background: #f4f8f1;
+}
+
+center {
+    width: min(600px, 92vw);
+    margin: 28px auto;
+    padding: 28px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: 0 12px 35px rgba(24, 59, 86, 0.10);
+}
+
+center h5 {
+    margin: 10px 0 6px;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+center a {
+    display: inline-block;
+    min-width: 130px;
+    margin: 4px;
+    padding: 11px 18px;
+    border: 1px solid var(--primary);
+    border-radius: 8px;
+}
+
+center a:last-child {
+    color: #ffffff;
+    background: var(--primary);
+}
+
+center a:hover {
+    border-color: var(--primary-dark);
+}
+
+@media (max-width: 700px) {
+    body {
+        padding: 20px 12px;
+    }
+
+    form {
+        width: 100%;
+        padding: 20px;
+    }
+
+    table {
+        width: 100%;
+    }
+
+    th,
+    td {
+        padding: 10px;
+        font-size: 13px;
+    }
+}
